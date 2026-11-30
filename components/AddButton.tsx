@@ -5,30 +5,36 @@ import AddIcon from '@mui/icons-material/Add';
 type Props = {
     name:string,
     href?:string,
+    setOpen?:React.Dispatch<React.SetStateAction<boolean>>,
+    setEditId?:React.Dispatch<React.SetStateAction<string | null>>
 }
 
-const AddButton = ({name,href}:Props) => {
+const AddButton = ({setEditId,setOpen,name,href}:Props) => {
     const router = useRouter()
 
-    if(href){
-        return (
-            <Button 
-        type='button' 
-        size='large'
-        onClick={() =>{
+    return (
+        <Button 
+    type='button' 
+    size='large'
+    onClick={() =>{
+        if(href) {
             router.push(href)
-        }}
-        sx={{
-            bgcolor:"#4354DC",
-            color:"white",
-            width:155,
-            mr:"40px"
-        }}>
-            <AddIcon sx={{mr:1}}/>
-            {name}
-        </Button>
-        )
-    }
+        }
+        if(setOpen && setEditId){
+            setOpen(true)
+            setEditId(null)
+        }
+    }}
+    sx={{
+        bgcolor:"#4354DC",
+        color:"white",
+        width:155,
+        mr:"40px"
+    }}>
+        <AddIcon sx={{mr:1}}/>
+        {name}
+    </Button>
+    )
 }
 
 export default AddButton

@@ -9,6 +9,7 @@ const CreateCategories = async (data:CategoryInput) => {
         },
         body:JSON.stringify(data)
     })
+    await new Promise((resolve) => setTimeout(resolve,500))
     if(!response.ok){
         throw new Error("カテゴリの追加に失敗しました。")
     }
