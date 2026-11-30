@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Layout from "./admin/Layout";
 import {AppRouterCacheProvider} from "@mui/material-nextjs/v16-appRouter"
 
 const geistSans = Geist({
@@ -27,9 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <AppRouterCacheProvider>
-        <Layout >
         {children}
-        </Layout>
         </AppRouterCacheProvider>
         </body>
     </html>
