@@ -238,6 +238,27 @@
       "createdAt": "2026-11-27T10:10:43.460Z",
       "updatedAt": "2026-11-27T10:10:43.460Z",
       "id": "Z3OBT9Jqwzc"
+    },
+    {
+      "title": "新規記事の作成",
+      "slug": "new-article",
+      "content": "{\"root\":{\"children\":[{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"新規記事の作成方法\",\"type\":\"text\",\"version\":1}],\"tag\":\"h2\",\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"heading\",\"version\":1},{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"記事を作成する際の\",\"type\":\"text\",\"version\":1},{\"detail\":0,\"format\":9,\"mode\":\"normal\",\"style\":\"\",\"text\":\"方法\",\"type\":\"text\",\"version\":1},{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"を紹介\",\"type\":\"text\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"textFormat\":0,\"textStyle\":\"\",\"type\":\"paragraph\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+      "categoryIds": [
+        "backend",
+        "frontend"
+      ],
+      "tagIds": [
+        "zod",
+        "mui"
+      ],
+      "description": "新規記事の作成のいついての投稿です。",
+      "thumbnailId": "3",
+      "status": "draft",
+      "publishedAt": null,
+      "thumbnail": null,
+      "createdAt": "2026-11-30T12:06:08.959Z",
+      "updatedAt": "2026-11-30T12:06:08.959Z",
+      "id": "ixJOcrmSvwc"
     }
   ],
   "categories": [

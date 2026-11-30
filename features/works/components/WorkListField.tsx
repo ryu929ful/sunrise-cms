@@ -132,7 +132,7 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
                                 <Box sx={{
                                     display:"flex",
                                     alignItems:"center",
-                                    justifyContent:"center",
+                                    justifyContent:"left",
                                     gap:"2px"
                                 }}>
                                 {
