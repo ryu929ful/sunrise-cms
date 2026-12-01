@@ -1,16 +1,35 @@
 import { Articles } from "@/types/articleTypes"
 
-export type ArticleInput = Omit<Articles,"id">
+export type ArticleInput = Pick<
+    Articles,
+    | "title"
+    | "slug"
+    | "description"
+    | "content"
+    | "status"
+    | "categoryIds"
+    | "tagIds"
+    | "thumbnailId"
+    | "publishedAt"
+>
 
 const CreateArticle = async (data:ArticleInput) => {
-    const response = await fetch("http://localhost:2004/articles",{
+    const response = await fetch("/api/test-articles",{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
         },
-        body:JSON.stringify(data)
+        body:JSON.stringify({
+            ...data,
+            publishedAt: data.publishedAt
+            ? new Date(data.publishedAt).toISOString()
+            : null
+        })
     })
-    await new Promise((resolve) => setTimeout(resolve,500))
+     const result = await response.json()
+     console.log("POSTステータス:", response.status)
+console.log("バリデーションエラー:", result.details?.fieldErrors)
+console.log("送信データ:", data)
     if(!response.ok){
         throw new Error("記事の投稿に失敗しました。")
     }

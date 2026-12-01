@@ -111,6 +111,24 @@
       "createdAt": "2026-11-30T10:16:15.196Z",
       "updatedAt": "2026-11-30T10:16:15.196Z",
       "id": "ySed39cZAUU"
+    },
+    {
+      "title": "12月の記事",
+      "slug": "autumn-event-2026",
+      "description": "概要",
+      "content": "{\"root\":{\"children\":[{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"概要\",\"type\":\"text\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"textFormat\":0,\"textStyle\":\"\",\"type\":\"paragraph\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+      "technologyIds": [
+        "zod",
+        "mui"
+      ],
+      "thumbnailId": "7",
+      "githubUrl": null,
+      "demoUrl": null,
+      "status": "published",
+      "thumbnail": null,
+      "createdAt": "2026-12-01T02:43:53.395Z",
+      "updatedAt": "2026-12-01T02:44:32.580Z",
+      "id": "tVKNYIqsE4o"
     }
   ],
   "articles": [
@@ -251,13 +269,13 @@
         "zod",
         "mui"
       ],
-      "description": "新規記事の作成のいついての投稿です。",
+      "description": "新規記事の作成についての投稿です。",
       "thumbnailId": "3",
       "status": "draft",
       "publishedAt": null,
       "thumbnail": null,
       "createdAt": "2026-11-30T12:06:08.959Z",
-      "updatedAt": "2026-11-30T12:06:08.959Z",
+      "updatedAt": "2026-12-01T02:48:35.576Z",
       "id": "ixJOcrmSvwc"
     }
   ],

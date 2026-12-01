@@ -74,9 +74,6 @@ const ArticleCreate = ({isEdit,editValue}:Props) => {
         const postParam:ArticleInput = {
             ...data,
             publishedAt:data.status === "published" ? new Date().toISOString() : null,
-            thumbnail:null,
-            createdAt:now,
-            updatedAt:now
         }
         const editParam = {
             ...data,

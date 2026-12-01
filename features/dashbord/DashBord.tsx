@@ -37,7 +37,7 @@ const DashBord = () => {
         data: articlesList,
         error: articlesError,
         isLoading: articlesLoading
-    } = useSWR<Articles[]>("article/", fetchArticleList)
+    } = useSWR<Articles[]>("articles/", fetchArticleList)
 
     if (articlesLoading || worksLoading) {
         return <Loading />
@@ -148,6 +148,7 @@ const DashBord = () => {
     const previousDraftArticles = previousArticle.filter(
         (item) => item.status === "draft"
     )
+    console.log("過去の記事",previousArticle)
 
     const draftArticlesGrowth = calculateMonthlyGrowth(
         currentDraftArticles.length,
@@ -161,7 +162,8 @@ const DashBord = () => {
         ...currentArticle,
         ...currentWorks
     ]
-    const latestContents = currentAllContents.sort((a,b) => {
+    console.log("すべてのコンテンツ",currentAllContents)
+    const latestContents = [...articlesList,...worksList].sort((a,b) => {
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     }).slice(0,4)
 

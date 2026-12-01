@@ -11,6 +11,8 @@ import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import Link from "next/link"
 import { usePathname } from 'next/navigation';
+import LogoutButton from '@/features/login/component/LogoutButton';
+import UserProfile from '@/features/login/component/UserProfile';
 const LayoutSidebar = ({children}:{children:ReactNode}) => {
     const menuItems = [
         {label:"ダッシュボード",href:"/admin",icon:<DashboardIcon />},
@@ -59,13 +61,15 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 }}
                 placeholder='記事・制作実績を検索...'
                 />
-                <Box>
-                    <Typography sx={{
-                        fontSize:"13px",
-                        fontWeight:700
-                    }}>
-                        ●   管理者   ⌄
-                    </Typography>
+                <Box
+                sx={{
+                    display:"flex",
+                    alignItems:"center",
+                    gap:2
+                }}
+                >
+                    <UserProfile />
+                    <LogoutButton />
                 </Box>
 
             </Box>
