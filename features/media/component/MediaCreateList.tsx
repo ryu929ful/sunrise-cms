@@ -3,7 +3,7 @@ import PageTitle from '@/components/PageTitle'
 import fetchMediaList from '@/lib/media/fetchMediaList'
 import { MediaFormValues, MediaSchema } from '@/validation/media/MediaSchema'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Box, Button, IconButton, List, ListItem, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, IconButton, List, ListItem, Stack, Typography } from '@mui/material'
 import { FormProvider, useForm } from 'react-hook-form'
 import AddIcon from '@mui/icons-material/Add';
 import useSWR from "swr"
@@ -16,7 +16,7 @@ import Notice from '@/components/Notice'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 
 const MediaCreateList = () => {
-  const {data:mediaList,isLoading,mutate} = useSWR<Media[]>("media/",fetchMediaList)
+  const {data:mediaList,isLoading,error,mutate} = useSWR<Media[]>("media/",fetchMediaList)
   const [load,setLoad] = useState<boolean>(false)
   const [notice, setNotice] = useState({
   open: false,
@@ -59,46 +59,46 @@ const MediaCreateList = () => {
       
     }
   }
-  const onSubmit = (data:MediaFormValues) => {
+  const onSubmit = async (data:MediaFormValues) => {
     if(!(data.file instanceof File)){
       console.error("画像ファイルを登録してください")
       return
     }
-    const reader = new FileReader()
-    reader.onload = async () => {
-      const base64 = reader.result
-      if(typeof base64 !== "string") return
-      try {
-        setLoad(true)
-        await CreateMedia({
-            fileName: data.file.name,
-            url: base64,
-            mimeType: data.file.type,
-            size: data.file.size,
-            createdAt: new Date().toLocaleDateString("ja-JP"),
-        })
+    try {
+      setLoad(true)
+      await CreateMedia({
+        file: data.file
+      })
 
-        await new Promise((resolve) => setTimeout(resolve,500))
-        console.log("登録完了")
-        await mutate()
-        methods.reset()
-        setNotice({
-          open: true,
-          message: "画像のアップロードが完了しました",
-          status: "success",
-      });
-      } catch(err) {
-        console.error(err)
-      }
-      finally{
-        setLoad(false)
-      }
+      console.log("登録完了")
+      await mutate()
+      methods.reset()
+      setNotice({
+        open: true,
+        message: "画像のアップロードが完了しました",
+        status: "success",
+    });
+    } catch(err) {
+      console.error(err)
+
+      setNotice({
+        open:true,
+        message:"画像のアップロードに失敗しました",
+        status:"error"
+      })
     }
-    reader.readAsDataURL(data.file)
+    finally{
+      setLoad(false)
+    }
   }
   if(isLoading || load){
     return (
       <Loading />
+    )
+  }
+  if(error){
+    return(
+      <Alert severity='error'>画像一覧取得に失敗しました</Alert>
     )
   }
   if(!isLoading){
@@ -183,6 +183,7 @@ const MediaCreateList = () => {
           {item.fileName}
         </Typography>
         <IconButton
+        type='button'
         sx={{
           position: "absolute",
           top: -8,

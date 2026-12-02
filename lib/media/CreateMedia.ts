@@ -1,8 +1,7 @@
 import { Media } from '@/types/MediaTypes'
+import { MediaFormValues } from '@/validation/media/MediaSchema'
 
-export type MediaInputValue = Omit<Media,"id">
-
-const CreateMedia = async (media:MediaInputValue) => {
+const CreateMedia = async (media:MediaFormValues) => {
   const response = await fetch("http://localhost:2004/media",{
     method:"POST",
     headers:{
