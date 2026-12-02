@@ -1,7 +1,7 @@
 import React from 'react'
 
 const fetchCategoryList = async () => {
-    const response = await fetch("http://localhost:2004/categories")
+    const response = await fetch("/api/categories")
     await new Promise((resolve) => setTimeout(resolve,2000))
 
     if(!response.ok){

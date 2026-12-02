@@ -242,7 +242,7 @@ const DashBord = () => {
                     subTitle="Sunrise CMSのコンテンツを一元管理できます。"
                 />
                 <AddButton
-                    name="新規登録"
+                    name="制作実績登録"
                     href="/admin/works/new"
                 />
             </Box>

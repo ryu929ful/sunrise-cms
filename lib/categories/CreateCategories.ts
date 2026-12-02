@@ -2,7 +2,7 @@ import { Categories } from '@/types/categoryTypes'
 type CategoryInput = Omit<Categories,"id">
 
 const CreateCategories = async (data:CategoryInput) => {
-    const response = await fetch("http://localhost:2004/categories",{
+    const response = await fetch("/api/categories",{
         method:"POST",
         headers:{
             "Content-Type":"application/jSon"

@@ -3,7 +3,7 @@ import { Works } from '@/types/worksTypes'
 export type WorkFormInput = Omit<Works,"id">
 
 const CreateWorks = async (data:WorkFormInput) => {
-    const response = await fetch("http://localhost:2004/works",{
+    const response = await fetch("/api/works",{
         method:"POST",
         headers:{
             "Content-Type":"application/json"

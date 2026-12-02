@@ -1,6 +1,6 @@
 
 const fetchTagList = async () => {
-    const response = await fetch("http://localhost:2004/tags")
+    const response = await fetch("/api/tags")
     await new Promise((resolve) => setTimeout(resolve,2000))
 
     if(!response.ok){

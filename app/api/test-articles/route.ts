@@ -17,7 +17,7 @@ export async function GET(){
             orderBy:{
                 createdAt:"desc"
             },
-                include: {
+            include: {
                 categories: true,
                 tags: true
             }

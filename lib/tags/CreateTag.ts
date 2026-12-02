@@ -3,7 +3,7 @@ import { Tags } from "@/types/tagTypes"
 type TagInput = Omit<Tags,"id">
 
 const CreateTag = async (data:TagInput) => {
-  const response = await fetch("http://localhost:2004/tags",{
+  const response = await fetch("/api/tags",{
       method:"POST",
       headers:{
         "Content-Type":"application/json"

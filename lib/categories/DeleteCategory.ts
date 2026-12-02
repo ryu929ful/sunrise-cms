@@ -1,7 +1,7 @@
 import React from 'react'
 
 const DeleteCategory = async (id:string) => {
-    const response = await fetch(`http://localhost:2004/categories/${id}`,{
+    const response = await fetch(`/api/categories/${id}`,{
         method:"DELETE"
     })
     await new Promise((resolve) => setTimeout(resolve,500))

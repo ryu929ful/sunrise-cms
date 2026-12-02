@@ -1,6 +1,6 @@
 
 const DeleteWorks = async (id:string) => {
-    const response = await fetch(`http://localhost:2004/works/${id}`,{
+    const response = await fetch(`/api/works/${id}`,{
         method:"DELETE"
     })
     await new Promise((resolve) => setTimeout(resolve,500))

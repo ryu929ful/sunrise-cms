@@ -4,7 +4,7 @@ type EditArticleInput = ArticleFormValues & {
     updatedAt:string
 }
 const EditArticle = async (id:string,data:EditArticleInput) => {
-    const response = await fetch(`http://localhost:2004/articles/${id}`,{
+    const response = await fetch(`/api/test-articles/${id}`,{
         method:"PATCH",
         headers:{
             "Content-Type":"application/json"

@@ -6,7 +6,7 @@ type EditWorksParams = WorksFormValues & {
 
 const EditWorks =　async (id: string,data: EditWorksParams) => {
     console.log("更新データ",data)
-    const response = await fetch(`http://localhost:2004/works/${id}`,{
+    const response = await fetch(`/api/works/${id}`,{
         method:"PATCH",
         headers:{
             "Content-Type":"application/json"

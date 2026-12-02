@@ -4,7 +4,7 @@ type CategoryInputEdit = CategoryFormValues & {
     updatedAt:string
 }
 const EditCategories = async (data:CategoryInputEdit,id:string) => {
-    const response = await fetch(`http://localhost:2004/categories/${id}`,{
+    const response = await fetch(`/api/categories/${id}`,{
         method:"PATCH",
         headers:{
             "Content-Type":"application/json"

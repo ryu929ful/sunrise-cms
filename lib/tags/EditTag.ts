@@ -5,7 +5,7 @@ type TagInputEdit = TagFormValues & {
 }
 
 const EditTag = async (data:TagInputEdit,id:string) => {
-    const response = await fetch(`http://localhost:2004/tags/${id}`,{
+    const response = await fetch(`/api/tags/${id}`,{
         method:"PATCH",
         headers:{
             "Content-Type":"application/json"
