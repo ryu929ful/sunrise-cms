@@ -12,6 +12,7 @@ import useSWR from 'swr'
 import NorthEastIcon from '@mui/icons-material/NorthEast';
 import { status } from '@/lib/status/status'
 import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 
 // 先月比を計算
 const calculateMonthlyGrowth = (
@@ -26,6 +27,8 @@ const calculateMonthlyGrowth = (
 }
 
 const DashBord = () => {
+    const {data:session,status:sessionStatus} = useSession()
+    const userName = session?.user?.name
     const router = useRouter()
     const {
         data: worksList,
@@ -238,7 +241,7 @@ const DashBord = () => {
                 }}
             >
                 <PageTitle
-                    title="おかえりなさい、管理者さん"
+                    title={`おかえりなさい、${userName}さん`}
                     subTitle="Sunrise CMSのコンテンツを一元管理できます。"
                 />
                 <AddButton

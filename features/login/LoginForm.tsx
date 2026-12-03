@@ -64,9 +64,9 @@ const LoginForm = () => {
                     spacing={3}
                     onSubmit={handleSubmit}
                 >
-                    <Typography variant="h5" sx={{fontWeight:700}}>
-                        Sunrise CMS
-                    </Typography>
+                  <Box component={"img"} alt="SunriseCMS" src={"/sunrise-icon_blue.png"}>
+
+                  </Box>
 
                     <Typography color="text.secondary">
                         管理画面にログイン

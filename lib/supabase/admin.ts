@@ -2,7 +2,7 @@ import "server-only"
 import { createClient } from "@supabase/supabase-js"
 
 export const spabaseAdmin = createClient(
-    process.env.UPABASE_URL!,
+    process.env.SUPABASE_URL!,
     process.env.SUPABASE_SECRET_KEY!,
 
     {

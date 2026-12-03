@@ -1,6 +1,6 @@
 
 const DeleteMedia = async (id:string) => {
-    const response = await fetch(`http://localhost:2004/media/${id}`,{
+    const response = await fetch(`/api/media/${id}`,{
         method:"DELETE",
     })
     await new Promise((resolve) => setTimeout(resolve,500))
