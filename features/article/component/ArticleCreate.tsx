@@ -157,7 +157,6 @@ const ArticleCreate = ({isEdit,editValue}:Props) => {
                 <Button type="submit" variant="outlined" size="large">
                     {isEdit ? ("下書き保存（更新）") : ("下書き保存")}
                 </Button>
-                <AddButton name="保存して公開"/>
                 </Box>
     </Box>
     </FormProvider>
