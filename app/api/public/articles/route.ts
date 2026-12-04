@@ -17,7 +17,8 @@ export async function GET(){
             },
             include:{
                 categories:true,
-                tags:true
+                tags:true,
+                thumbnail:true
             }
         })
         return NextResponse.json(
@@ -25,7 +26,7 @@ export async function GET(){
         )
 
     } catch(err){
-        console.error("記事一覧取得に失敗しました");
+        console.error("記事一覧取得に失敗しました",err);
 
         return NextResponse.json(
             {error:"記事一覧取得に失敗しました"},

@@ -11,20 +11,23 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
 model Article {
-  id          String    @id @default(uuid())
+  id          String     @id @default(uuid())
   title       String
-  slug        String    @unique
-  description String    @default("")
-  content     String    @default("")
-  status      String    @default("draft")
+  slug        String     @unique
+  description String     @default("")
+  content     String     @default("")
+  status      String     @default("draft")
   thumbnailId String?
+  thumbnail   Media?     @relation("ArticleThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
   publishedAt DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
   categories  Category[]
   tags        Tag[]
 }
+
 model Work {
   id            String   @id @default(uuid())
   title         String
@@ -33,12 +36,14 @@ model Work {
   content       String   @default("")
   technologyIds String[] @default([])
   thumbnailId   String?
+  thumbnail     Media?   @relation("WorkThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
   githubUrl     String?
   demoUrl       String?
   status        String   @default("draft")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
+
 model Category {
   id        String    @id @default(uuid())
   name      String
@@ -56,6 +61,7 @@ model Tag {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @default(now()) @updatedAt
 }
+
 model Media {
   id          String   @id @default(uuid())
   fileName    String
@@ -64,7 +70,11 @@ model Media {
   mimeType    String
   size        Int
   createdAt   DateTime @default(now())
+
+  articles Article[] @relation("ArticleThumbnail")
+  works    Work[]    @relation("WorkThumbnail")
 }
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -74,9 +84,18 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
 model Technology {
   id        String   @id @default(uuid())
   name      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+model SiteSettings {
+  id              String   @id
+  siteName        String
+  siteDescription String   @default("")
+  siteUrl         String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
