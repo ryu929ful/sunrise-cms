@@ -3,7 +3,7 @@ import { Articles } from '@/types/articleTypes'
 import { Categories } from '@/types/categoryTypes'
 import { Tags } from '@/types/tagTypes'
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, IconButton, InputAdornment,MenuItem, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
+import { Box,Pagination,IconButton, InputAdornment,MenuItem, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
 import { useRouter } from 'next/navigation';
 import { useState } from 'react'
 import Edit from '@mui/icons-material/Edit';
@@ -19,6 +19,8 @@ type Props = {
      mutate:KeyedMutator<Articles[]>
 }
 const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
+    const [page,setPage] = useState<number>(1)
+    const ITEMS_PER_PAGE = 10
     const [stateKey,setStateKey] = useState<string>("")
     const [titleKey,setTitleKey] = useState<string>("")
     const [catKey,setCatKey] = useState<string>("")
@@ -33,6 +35,15 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
         const status = !stateKey || item.status.includes(stateKey)
         return cat && title && status
     })
+    const pageCount = Math.ceil(
+        filteredArticleList.length / ITEMS_PER_PAGE
+    )
+    const currentPage = Math.min(page,Math.max(pageCount,1))
+
+    const paginatedArticleList = filteredArticleList.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+    );
     const deleteArticle = async (id:string) => {
         const ok = window.confirm("記事を削除してもよろしいでしょうか？")
         if(ok){
@@ -76,7 +87,12 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 variant='outlined'
                 value={titleKey}
                 placeholder='タイトルで検索...'
-                onChange={(e) => setTitleKey(e.target.value)}
+                onChange={(e) => {
+                    setTitleKey(e.target.value),
+                    setPage(1)
+
+                }
+            }
                 sx={{
                     width:400,
                     borderRadius:3,
@@ -89,7 +105,11 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 <TextField
                 select
                 value={stateKey}
-                onChange={(e) => setStateKey(e.target.value)}
+                onChange={(e) => {
+                    setPage(1),
+                    setStateKey(e.target.value)
+                }
+                }
                 label="ステータス"
                 sx={{
                     width:260,
@@ -107,7 +127,11 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 <TextField
                 select
                 value={catKey}
-                onChange={(e) => setCatKey(e.target.value)}
+                onChange={(e) => {
+                    setCatKey(e.target.value),
+                    setPage(1)
+                }
+                }
                 label="カテゴリ"
                 sx={{
                     width:260,
@@ -140,7 +164,7 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 </TableHead>
                 <TableBody>
                         {
-                            filteredArticleList.map((item) => (
+                            paginatedArticleList.map((item) => (
                             <TableRow key={item.id}>
                                 <TableCell>{item.title}</TableCell>
                                 <TableCell>
@@ -201,7 +225,37 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                         }
                 </TableBody>
             </Table>
-    
+            <Box
+            sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mt: 3,
+            }}
+            >
+            <Typography variant="body2" color="text.secondary">
+                全 {filteredArticleList.length} 件中{" "}
+                {filteredArticleList.length === 0
+                ? 0
+                : (currentPage - 1) * ITEMS_PER_PAGE + 1}
+                〜
+                {Math.min(
+                currentPage * ITEMS_PER_PAGE,
+                filteredArticleList.length
+                )}
+                件を表示
+            </Typography>
+
+            {pageCount > 1 && (
+                <Pagination
+                count={pageCount}
+                page={currentPage}
+                onChange={(_, value) => setPage(value)}
+                color="primary"
+                shape="rounded"
+                />
+            )}
+            </Box>
         </Paper>
   )
 }

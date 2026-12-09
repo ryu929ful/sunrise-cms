@@ -1,4 +1,4 @@
-import { Box, IconButton, InputAdornment,MenuItem, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
+import { Box, IconButton, InputAdornment,MenuItem, Pagination, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
 import React, { useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
 import type {  Works, StatusType } from '@/types/worksTypes';
@@ -15,6 +15,8 @@ type Props = {
     mutate:KeyedMutator<Works[]>
 }
 const WorkListField = ({technologyList,worksList,mutate}:Props) => {
+    const [page,setPage] = useState<number>(1)
+    const ITEMS_PER_PAGE = 10
     const [titleKey,setTitleKey] = useState<string>("")
     const [statusKey,setStatusKey] = useState<string>("")
     const [techKey,setTechKey] = useState<string>("")
@@ -39,6 +41,15 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
         })
         return title && status && technology
     })
+    const pageCount = Math.ceil(
+        filterdWorksList.length / ITEMS_PER_PAGE
+    )
+    const currentPage = Math.min(page,Math.max(pageCount,1))
+
+    const paginatedWorksList = filterdWorksList.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+    );
     const router = useRouter()
   return (
     <Paper elevation={1} sx={{p:3}}>
@@ -125,7 +136,7 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
             </TableHead>
             <TableBody>
                     {
-                        filterdWorksList.map((item) => (
+                        paginatedWorksList.map((item) => (
                         <TableRow key={item.id}>
                             <TableCell>{item.title}</TableCell>
                             <TableCell>
@@ -165,6 +176,37 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
                     }
             </TableBody>
         </Table>
+        <Box
+            sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mt: 3,
+            }}
+            >
+            <Typography variant="body2" color="text.secondary">
+                全 {filterdWorksList.length} 件中{" "}
+                {filterdWorksList.length === 0
+                ? 0
+                : (currentPage - 1) * ITEMS_PER_PAGE + 1}
+                〜
+                {Math.min(
+                currentPage * ITEMS_PER_PAGE,
+                filterdWorksList.length
+                )}
+                件を表示
+            </Typography>
+
+            {pageCount > 1 && (
+                <Pagination
+                count={pageCount}
+                page={currentPage}
+                onChange={(_, value) => setPage(value)}
+                color="primary"
+                shape="rounded"
+                />
+            )}
+            </Box>
 
     </Paper>
   )
