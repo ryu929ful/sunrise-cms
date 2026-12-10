@@ -73,7 +73,8 @@ const MediaArea = () => {
         </Box>
         {
             previewUrl && file && (
-                <Box sx={{
+                <Box>
+                    <Box sx={{
                     display:"inline-block",
                     position:"relative"
                 }}>
@@ -97,7 +98,8 @@ const MediaArea = () => {
                     alt={file.name}
                     >
                     </Box>
-                    <Typography>ファイル名：<strong>{file.name}</strong></Typography>
+                    </Box>
+                    <Typography sx={{mt:2}}>ファイル名：<strong>{file.name}</strong></Typography>
                 </Box>
             )
         }

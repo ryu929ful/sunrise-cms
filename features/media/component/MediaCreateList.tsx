@@ -145,6 +145,7 @@ const MediaCreateList = () => {
     justifyContent: "left",
     flexWrap: "wrap",
     gap: 2,
+    mt:3
   }}
 >
   {mediaList?.map((item) => (
