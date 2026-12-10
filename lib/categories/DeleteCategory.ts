@@ -1,4 +1,4 @@
-import React from 'react'
+
 
 const DeleteCategory = async (id:string) => {
     const response = await fetch(`/api/categories/${id}`,{
