@@ -1,8 +1,9 @@
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma/prisma"
-import { NextResponse } from "next/server"
+import { NextResponse, connection } from "next/server"
 
 export async function GET() {
+    await connection()
     try {
         const session = await auth()
 
