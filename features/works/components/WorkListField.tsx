@@ -9,6 +9,7 @@ import DeleteWorks from '@/lib/works/DeleteWorks';
 import { KeyedMutator } from 'swr';
 import { useRouter } from 'next/navigation';
 import { status } from '@/lib/status/status';
+import Loading from '@/components/Loading';
 type Props = {
     technologyList:Technologies[],
     worksList:Works[],
@@ -20,15 +21,19 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
     const [titleKey,setTitleKey] = useState<string>("")
     const [statusKey,setStatusKey] = useState<string>("")
     const [techKey,setTechKey] = useState<string>("")
+    const [load,setLoad] = useState<boolean>(false)
 
     const deleteWorks = async (id:string) => {
         const ok = window.confirm("制作実績を削除しますか？")
         if(ok){
             try {
+                setLoad(true)
                 await DeleteWorks(id)
                 await mutate()
             } catch (err){
                 console.error(err)
+            }finally{
+                setLoad(false)
             }
         }
     }
@@ -51,6 +56,11 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
         currentPage * ITEMS_PER_PAGE
     );
     const router = useRouter()
+    if(load){
+        return (
+            <Loading />
+        )
+    }
   return (
     <Paper elevation={1} sx={{p:3}}>
         <Box sx={{
@@ -144,7 +154,8 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
                                     display:"flex",
                                     alignItems:"center",
                                     justifyContent:"left",
-                                    gap:"2px"
+                                    gap:"2px",
+                                    flexWrap:"wrap"
                                 }}>
                                 {
                                 item.technologyIds.map((t,i) => {

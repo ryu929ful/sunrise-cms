@@ -1,5 +1,5 @@
 "use client"
-import { ReactNode, useState } from 'react'
+import { ReactNode, useMemo, useState } from 'react'
 import {AppBar, Box, Drawer, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Toolbar, Typography} from "@mui/material"
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ArticleIcon from "@mui/icons-material/Article";
@@ -13,6 +13,11 @@ import Link from "next/link"
 import { usePathname } from 'next/navigation';
 import LogoutButton from '@/features/login/component/LogoutButton';
 import UserProfile from '@/features/login/component/UserProfile';
+import useSWR from 'swr';
+import fetchArticleList from '@/lib/articles/fetchArticleList';
+import FetchWorksList from '@/lib/works/FetchWorksList';
+import { Article } from '@/generated/prisma/client';
+import { Works } from '@/types/worksTypes';
 const LayoutSidebar = ({children}:{children:ReactNode}) => {
     const menuItems = [
         {label:"ダッシュボード",href:"/admin",icon:<DashboardIcon />},
@@ -24,7 +29,35 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
         {label:"設定",href:"/admin/settings",icon:<SettingsOutlinedIcon />},
     ]
     const path = usePathname()
+    const {
+        data:articleList,
+        isLoading:articleLoading,
+        error:articleError
+    } = useSWR<Article[]>("articles/",fetchArticleList)
+    const {
+        data:worksList,
+        isLoading:worksLoading,
+        error:workseError
+    } = useSWR<Works[]>("works/",FetchWorksList)
     const [searchKey,setSearchKey] = useState<string>("")
+    const searchResults = useMemo(() => {
+        const keyword = searchKey.trim().toLocaleLowerCase()
+        if(!keyword){
+            return{
+                articles:[],
+                works:[]
+            }
+        }
+        return{
+            articles:(articleList ?? []).filter((item) => {
+                return item.title.toLocaleLowerCase().includes(keyword)
+            }),
+            works:(worksList ?? []).filter((item) => {
+                return item.title.toLocaleLowerCase().includes(keyword)
+            })
+        }
+
+    },[articleList, worksList, searchKey])
   return (
     <Box sx={{
         display:"flex",
@@ -43,6 +76,10 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 ml:"256px",
                 mr:"40px"
             }}>
+                <Box sx={{
+                    position:"relative",
+                    width:500
+                }}>
                 <TextField 
                 variant='standard'
                 value={searchKey}
@@ -61,6 +98,79 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 }}
                 placeholder='記事・制作実績を検索...'
                 />
+                {
+                    searchKey !== "" && (
+                        <Box
+      sx={{
+        position: "absolute",
+        top: "calc(100% + 12px)",
+        left: 0,
+        width: "100%",
+        bgcolor: "#fff",
+        boxShadow: 3,
+        borderRadius: 2,
+        zIndex: 1300,
+        maxHeight: 350,
+        overflowY: "auto",
+        py: 1,
+      }}
+    >
+      {(articleLoading || worksLoading) ? (
+        <Typography sx={{ p: 2 }}>
+          検索中...
+        </Typography>
+      ) : (articleError || workseError) ? (
+        <Typography color="error" sx={{ p: 2 }}>
+          検索に失敗しました
+        </Typography>
+      ) : (
+        <>
+          {searchResults.articles.map((article) => (
+            <ListItemButton
+              key={`article-${article.id}`}
+              component={Link}
+              href={`/admin/articles/edit?id=${article.id}`}
+              onClick={() => setSearchKey("")}
+            >
+              <ListItemIcon>
+                <ArticleIcon />
+              </ListItemIcon>
+              <ListItemText
+                primary={article.title}
+                secondary="記事"
+              />
+            </ListItemButton>
+          ))}
+
+          {searchResults.works.map((work) => (
+            <ListItemButton
+              key={`work-${work.id}`}
+              component={Link}
+              href={`/admin/works/edit?id=${work.id}`}
+              onClick={() => setSearchKey("")}
+            >
+              <ListItemIcon>
+                <WorkOutlineIcon />
+              </ListItemIcon>
+              <ListItemText
+                primary={work.title}
+                secondary="制作実績"
+              />
+            </ListItemButton>
+          ))}
+
+          {searchResults.articles.length === 0 &&
+            searchResults.works.length === 0 && (
+              <Typography sx={{ p: 2 }} color="text.secondary">
+                検索結果がありません
+              </Typography>
+            )}
+        </>
+      )}
+    </Box>
+                    )
+                }
+                </Box>
                 <Box
                 sx={{
                     display:"flex",

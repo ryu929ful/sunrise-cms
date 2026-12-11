@@ -172,12 +172,14 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                                         display:"flex",
                                         alignItems:"center",
                                         justifyContent:"left",
-                                        gap:"2px"
+                                        gap:"2px",
+                                        flexWrap:"wrap"
                                     }}>
                                         <Stack spacing={1}>
                                             <Box sx={{
                                                 display:"flex",
-                                                gap:.5
+                                                gap:.5,
+                                                flexWrap:"wrap"
                                             }}>
                                             {
                                             item.tagIds.map((t,i) => {
@@ -190,7 +192,8 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                                             </Box>
                                             <Box sx={{
                                                 display:"flex",
-                                                gap:.5
+                                                gap:.5,
+                                                flexWrap:"wrap"
                                             }}>
                                                 {
                                                 item.categoryIds.map((c,i) => {
