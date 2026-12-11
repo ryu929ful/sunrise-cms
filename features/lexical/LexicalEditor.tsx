@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-
+import CodeIcon from "@mui/icons-material/Code";
 import { Box, IconButton, MenuItem, TextField } from "@mui/material";
 
 import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer";
@@ -52,6 +52,10 @@ import LinkOffIcon from "@mui/icons-material/LinkOff";
 import UndoIcon from "@mui/icons-material/Undo";
 import RedoIcon from "@mui/icons-material/Redo";
 
+import {
+  CodeExtension,
+  $createCodeNode,
+} from "@lexical/code";
 
 // ========================================
 // Types
@@ -160,7 +164,6 @@ const ToolBarPlugin = () => {
     const [isBold, setIsBold] = useState(false);
     const [isItalic, setIsItalic] = useState(false);
     const [isUnderline, setIsUnderline] = useState(false);
-
     const [blockType, setBlockType] = useState("paragraph");
 
 
@@ -190,6 +193,19 @@ const ToolBarPlugin = () => {
 
     }, [editor]);
 
+    // ========================================
+    // コードブロック追加
+    // ========================================
+    const handleCodeBlock = () => {
+        editor.update(() => {
+            const selection = $getSelection()
+            if(!$isRangeSelection(selection)) return
+            $setBlocksType(selection,() => {
+                return $createCodeNode("javascript")
+            })
+        })
+        setBlockType("code")
+    }
 
     // ========================================
     // 文字装飾
@@ -241,6 +257,9 @@ const ToolBarPlugin = () => {
 
                     return $createParagraphNode();
 
+                }
+                if(type === "code"){
+                    return $createCodeNode("javascript");
                 }
 
                 return $createHeadingNode(
@@ -449,6 +468,16 @@ const ToolBarPlugin = () => {
                 <LinkOffIcon />
             </IconButton>
 
+            {/* コードブロック */}
+            <IconButton
+                type="button"
+                aria-label="コードブロック"
+                title="コードブロックを挿入"
+                onClick={handleCodeBlock}
+                color={blockType === "code" ? "primary" : "default"}
+                >
+                <CodeIcon />
+            </IconButton>
 
             {/* 見出し */}
 
@@ -480,6 +509,9 @@ const ToolBarPlugin = () => {
                 <MenuItem value="h3">
                     見出し3
                 </MenuItem>
+                <MenuItem value="code">
+                    コード
+                </MenuItem>
 
             </TextField>
 
@@ -505,6 +537,7 @@ const editorExtension = defineExtension({
         HistoryExtension,
         ListExtension,
         LinkExtension,
+        CodeExtension
     ],
 
     editable: true,
@@ -516,6 +549,7 @@ const editorExtension = defineExtension({
             italic: "editor-italic",
             underline: "editor-underline",
         },
+        code:"editor-code",
 
         heading: {
             h1: "editor-h1",
@@ -591,6 +625,21 @@ const LexicalEditor = ({
                         fontSize: "20px",
                         fontWeight: 700,
                         margin: "12px 0",
+                    },
+                    "& .editor-code": {
+                    display: "block",
+                    bgcolor: "#111827",
+                    color: "#E5E7EB",
+                    p: 2.5,
+                    borderRadius: 2,
+                    fontFamily:
+                        '"Consolas", "Monaco", monospace',
+                    fontSize: "14px",
+                    lineHeight: 1.7,
+                    whiteSpace: "pre",
+                    overflowX: "auto",
+                    tabSize: 2,
+                    my: 2,
                     },
 
                 }}
