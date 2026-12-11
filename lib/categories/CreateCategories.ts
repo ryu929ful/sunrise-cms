@@ -11,6 +11,11 @@ const CreateCategories = async (data:CategoryInput) => {
     })
     await new Promise((resolve) => setTimeout(resolve,500))
     if(!response.ok){
+        if (response.status === 409) {
+            throw new Error(
+                "同じカテゴリ名またはスラッグが既に登録されています。"
+            );
+        }
         throw new Error("カテゴリの追加に失敗しました。")
     }
 }

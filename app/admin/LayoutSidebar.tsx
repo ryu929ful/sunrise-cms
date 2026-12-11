@@ -101,73 +101,73 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 {
                     searchKey !== "" && (
                         <Box
-      sx={{
-        position: "absolute",
-        top: "calc(100% + 12px)",
-        left: 0,
-        width: "100%",
-        bgcolor: "#fff",
-        boxShadow: 3,
-        borderRadius: 2,
-        zIndex: 1300,
-        maxHeight: 350,
-        overflowY: "auto",
-        py: 1,
-      }}
-    >
-      {(articleLoading || worksLoading) ? (
-        <Typography sx={{ p: 2 }}>
-          検索中...
-        </Typography>
-      ) : (articleError || workseError) ? (
-        <Typography color="error" sx={{ p: 2 }}>
-          検索に失敗しました
-        </Typography>
-      ) : (
-        <>
-          {searchResults.articles.map((article) => (
-            <ListItemButton
-              key={`article-${article.id}`}
-              component={Link}
-              href={`/admin/articles/edit?id=${article.id}`}
-              onClick={() => setSearchKey("")}
-            >
-              <ListItemIcon>
-                <ArticleIcon />
-              </ListItemIcon>
-              <ListItemText
-                primary={article.title}
-                secondary="記事"
-              />
-            </ListItemButton>
-          ))}
+                        sx={{
+                            position: "absolute",
+                            top: "calc(100% + 12px)",
+                            left: 0,
+                            width: "100%",
+                            bgcolor: "#fff",
+                            boxShadow: 3,
+                            borderRadius: 2,
+                            zIndex: 1300,
+                            maxHeight: 350,
+                            overflowY: "auto",
+                            py: 1,
+                        }}
+                        >
+                        {(articleLoading || worksLoading) ? (
+                            <Typography sx={{ p: 2 }}>
+                            検索中...
+                            </Typography>
+                        ) : (articleError || workseError) ? (
+                            <Typography color="error" sx={{ p: 2 }}>
+                            検索に失敗しました
+                            </Typography>
+                        ) : (
+                            <>
+                            {searchResults.articles.map((article) => (
+                                <ListItemButton
+                                key={`article-${article.id}`}
+                                component={Link}
+                                href={`/admin/articles/edit?id=${article.id}`}
+                                onClick={() => setSearchKey("")}
+                                >
+                                <ListItemIcon>
+                                    <ArticleIcon />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={article.title}
+                                    secondary="記事"
+                                />
+                                </ListItemButton>
+                            ))}
 
-          {searchResults.works.map((work) => (
-            <ListItemButton
-              key={`work-${work.id}`}
-              component={Link}
-              href={`/admin/works/edit?id=${work.id}`}
-              onClick={() => setSearchKey("")}
-            >
-              <ListItemIcon>
-                <WorkOutlineIcon />
-              </ListItemIcon>
-              <ListItemText
-                primary={work.title}
-                secondary="制作実績"
-              />
-            </ListItemButton>
-          ))}
+                            {searchResults.works.map((work) => (
+                                <ListItemButton
+                                key={`work-${work.id}`}
+                                component={Link}
+                                href={`/admin/works/edit?id=${work.id}`}
+                                onClick={() => setSearchKey("")}
+                                >
+                                <ListItemIcon>
+                                    <WorkOutlineIcon />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={work.title}
+                                    secondary="制作実績"
+                                />
+                                </ListItemButton>
+                            ))}
 
-          {searchResults.articles.length === 0 &&
-            searchResults.works.length === 0 && (
-              <Typography sx={{ p: 2 }} color="text.secondary">
-                検索結果がありません
-              </Typography>
-            )}
-        </>
-      )}
-    </Box>
+                            {searchResults.articles.length === 0 &&
+                                searchResults.works.length === 0 && (
+                                <Typography sx={{ p: 2 }} color="text.secondary">
+                                    検索結果がありません
+                                </Typography>
+                                )}
+                            </>
+                        )}
+                        </Box>
                     )
                 }
                 </Box>

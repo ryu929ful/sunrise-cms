@@ -70,6 +70,7 @@ const CategoryList = () => {
                 console.error(err)
             } finally {
                 setLoad(false)
+                methods.reset()
             }
 
         }

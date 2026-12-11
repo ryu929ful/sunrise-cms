@@ -1,7 +1,7 @@
 import Loading from '@/components/Loading'
 import DeleteTag from '@/lib/tags/DeleteTag'
 import { Tags } from '@/types/tagTypes'
-import { Box, IconButton, InputAdornment, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material'
+import { Box, IconButton, InputAdornment, Pagination, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
 import React, { useState } from 'react'
 import { KeyedMutator } from 'swr'
 import SearchIcon from "@mui/icons-material/Search";
@@ -16,10 +16,23 @@ type Props = {
 }
 const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {
         const [titleKey,setTitleKey] = useState<string>("")
-    const filteredCategoryList = tagList.filter((item) => {
+    const filteredTagList = tagList.filter((item) => {
     return item.name.includes(titleKey)
     })
-        const handleEdit = (id:string) => {
+    const [page,setPage] = useState<number>(1)
+    const ITEM_PER_PAGE = 10
+    const pageCount = Math.ceil(
+        filteredTagList.length / ITEM_PER_PAGE
+    )
+    const currentPage = Math.min(
+        page,
+        Math.max(pageCount,1)
+    )
+    const pagenationedTagList = filteredTagList.slice(
+        (currentPage - 1) * ITEM_PER_PAGE,
+        currentPage * ITEM_PER_PAGE
+    )
+    const handleEdit = (id:string) => {
         setOpen(true)
         setEditId(id)
     }
@@ -39,7 +52,7 @@ const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {
     }
     }
   }
-  console.log(filteredCategoryList)
+  console.log(filteredTagList)
   if(load){
     return(
       <Loading />
@@ -66,7 +79,11 @@ const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {
             variant='outlined'
             value={titleKey}
             placeholder='タイトルで検索...'
-            onChange={(e) => setTitleKey(e.target.value)}
+            onChange={(e) => {
+                setPage(1)
+                setTitleKey(e.target.value)
+
+            }}
             sx={{
                 width:400,
                 borderRadius:3,
@@ -90,7 +107,7 @@ const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {
             </TableHead>
             <TableBody>
                     {
-                        filteredCategoryList.map((item) => (
+                        pagenationedTagList.map((item) => (
                         <TableRow key={item.id}>
                             <TableCell>{item.name}</TableCell>
                             <TableCell>{item.slug}</TableCell>
@@ -110,6 +127,37 @@ const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {
                     }
             </TableBody>
         </Table>
+                    <Box
+            sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mt: 3,
+            }}
+            >
+            <Typography variant="body2" color="text.secondary">
+                全 {filteredTagList.length} 件中{" "}
+                {filteredTagList.length === 0
+                ? 0
+                : (currentPage - 1) * ITEM_PER_PAGE + 1}
+                〜
+                {Math.min(
+                currentPage * ITEM_PER_PAGE,
+                filteredTagList.length
+                )}
+                件を表示
+            </Typography>
+
+            {pageCount > 1 && (
+                <Pagination
+                count={pageCount}
+                page={currentPage}
+                onChange={(_, value) => setPage(value)}
+                color="primary"
+                shape="rounded"
+                />
+            )}
+            </Box>
     </Paper>
   )
 }

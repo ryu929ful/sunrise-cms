@@ -72,6 +72,7 @@ const TagList = () => {
                 console.error(err)
             } finally {
                 setLoad(false)
+                methods.reset()
             }
 
         }
