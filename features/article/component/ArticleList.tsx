@@ -17,18 +17,15 @@ const ArticleList = () => {
     isLoading:ArticleLoading,
     error:articleError,
     mutate:articleMutate,
-    mutate
   } = useSWR<Articles[]>("article/",fetchArticleList)
   const {
     data:CategoryList,
     error:categoryError,
     isLoading:CategoryLoading,
-    mutate:categoryMutate
   } = useSWR<Categories[]>("categories/",fetchCategoryList)
   const {
     data:tagsList,
     error:tagsError,
-    mutate:tagsMutate,
     isLoading:tagsLoading
   } = useSWR<Tags[]>("tags/",fetchTagList)
   if(ArticleLoading || CategoryLoading || tagsLoading){
@@ -55,7 +52,7 @@ const ArticleList = () => {
                 <PageTitle title="記事一覧" subTitle="記事の登録・検索・公開状態を管理します。" />
                 <AddButton name="新規登録" href='/admin/articles/new'/>
             </Box>
-              <ArticleListField mutate={mutate} articleList={articleList} CategoryList={CategoryList} tagsList={tagsList}/>
+              <ArticleListField mutate={articleMutate} articleList={articleList} CategoryList={CategoryList} tagsList={tagsList}/>
       </Stack>
     )
   }

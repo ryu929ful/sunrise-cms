@@ -37,12 +37,13 @@ const Settings = () => {
         resolver:zodResolver(siteSettingSchema),
         defaultValues
     })
+    const {reset} = methods
     const onSubmit = async (data:SiteSettingFormValues) => {
         try{
             setLoad(true)
             await editSettings(data)
             await mutate()
-            methods.reset()
+            reset()
             setNotice({
                 open:true,
                 message:"設定情報の更新に成功しました",
@@ -62,13 +63,13 @@ const Settings = () => {
     }
     useEffect(() => {
         if(settingList){
-            methods.reset({
+            reset({
                 siteName:settingList.siteName,
                 siteDescription:settingList.siteDescription,
                 siteUrl:settingList.siteUrl
             })
         }
-    },[methods.reset,settingList])
+    },[reset,settingList])
     const {data:session} = useSession()
     if(settingLoading || load){
         return (

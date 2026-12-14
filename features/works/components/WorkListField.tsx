@@ -1,7 +1,7 @@
 import { Box, IconButton, InputAdornment,MenuItem, Pagination, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
 import React, { useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
-import type {  Works, StatusType } from '@/types/worksTypes';
+import type {  Works} from '@/types/worksTypes';
 import { Technologies } from '@/types/technologyTypes';
 import Edit from '@mui/icons-material/Edit';
 import Delete from '@mui/icons-material/Delete';

@@ -14,7 +14,10 @@ import CreateCategories from '@/lib/categories/CreateCategories'
 import { Categories } from '@/types/categoryTypes'
 import EditCategories from '@/lib/categories/EditCategories'
 
-
+const defaultValues:CategoryFormValues = {
+    name:"",
+    slug:""
+}
 const CategoryList = () => {
     const {
         data,
@@ -25,28 +28,25 @@ const CategoryList = () => {
     const [load,setLoad] = useState<boolean>(false)
     const [open,setOpen] = useState<boolean>(false)
     const [editId,setEditId] = useState<string|null>(null)
-        const defaultValues:CategoryFormValues = {
-            name:"",
-            slug:""
-        }
         const methods = useForm<CategoryFormValues>({
             mode:"onBlur",
             resolver:zodResolver(categorySchema),
             defaultValues:defaultValues
         })
+        const {reset} = methods
         useEffect(() => {
             if(!editId){
-                methods.reset(defaultValues)
+                reset(defaultValues)
             } else {
                 const target = data?.find((item) => {
                     return item.id === editId
                 })
-                methods.reset({
+                reset({
                     name:target?.name,
                     slug:target?.slug
                 })
             }
-        },[editId,setEditId])
+        },[editId,reset,data])
         const onSubmitCreate = async (data:CategoryFormValues) => {
             const postParam = {
                 ...data,
@@ -64,13 +64,16 @@ const CategoryList = () => {
                 } else {
                     await CreateCategories(postParam)
                 }
+
                 await mutate()
+                
                 setOpen(false)
+                setEditId(null)
+                reset(defaultValues)
             } catch(err){
                 console.error(err)
             } finally {
                 setLoad(false)
-                methods.reset()
             }
 
         }

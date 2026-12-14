@@ -1,6 +1,6 @@
 "use client"
 import { ReactNode, useMemo, useState } from 'react'
-import {AppBar, Box, Drawer, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Toolbar, Typography} from "@mui/material"
+import {AppBar, Box, Drawer, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Toolbar, Typography} from "@mui/material"
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ArticleIcon from "@mui/icons-material/Article";
 import WorkOutlineIcon from "@mui/icons-material/WorkOutlined";
@@ -18,6 +18,7 @@ import fetchArticleList from '@/lib/articles/fetchArticleList';
 import FetchWorksList from '@/lib/works/FetchWorksList';
 import { Article } from '@/generated/prisma/client';
 import { Works } from '@/types/worksTypes';
+import MenuIcon from "@mui/icons-material/Menu";
 const LayoutSidebar = ({children}:{children:ReactNode}) => {
     const menuItems = [
         {label:"ダッシュボード",href:"/admin",icon:<DashboardIcon />},
@@ -58,6 +59,9 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
         }
 
     },[articleList, worksList, searchKey])
+    const [sidebarOpen,setSidebarOpen] = useState<boolean>(true)
+    const drawerWidth = sidebarOpen ? 235 : 64
+
   return (
     <Box sx={{
         display:"flex",
@@ -67,15 +71,36 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
         <AppBar position='fixed' elevation={0} sx={{
             color:"#000",
             bgcolor:"#fff",
+            width:`calc(100% - ${drawerWidth}px)`,
+            ml:`${drawerWidth}px`,
+            transition: "width 0.2s ease, margin-left 0.2s ease",
         }}>
             <Box sx={{
                 height:74,
                 display:"flex",
                 alignItems:"center",
                 justifyContent:"space-between",
-                ml:"256px",
-                mr:"40px"
+                px: "24px",
+                gap: 2,
             }}>
+                <Box
+                sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+                minWidth: 0,
+                }}  
+                >
+                <IconButton
+                    onClick={() => setSidebarOpen((prev) => !prev)}
+                    aria-label={
+                    sidebarOpen
+                        ? "サイドバーを収納"
+                        : "サイドバーを展開"
+                    }
+                >
+                    <MenuIcon />
+                </IconButton>
                 <Box sx={{
                     position:"relative",
                     width:500
@@ -132,7 +157,8 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                                 href={`/admin/articles/edit?id=${article.id}`}
                                 onClick={() => setSearchKey("")}
                                 >
-                                <ListItemIcon>
+                                <ListItemIcon
+                                >
                                     <ArticleIcon />
                                 </ListItemIcon>
                                 <ListItemText
@@ -171,6 +197,7 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                     )
                 }
                 </Box>
+                </Box>
                 <Box
                 sx={{
                     display:"flex",
@@ -189,10 +216,10 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
         sx={{
             flexShrink:0,
             height:"100vh",
-            width:"235px",
+            width:drawerWidth,
             "& .MuiDrawer-paper":{
                 bgcolor:"#111B36",
-                width:"235px",
+                width:drawerWidth,
                 boxSizing:"border-box"
             }
         }}
@@ -202,12 +229,17 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 color:"white",
             }}>
             <Typography variant='h6' sx={{
+                display:"flex",
+                alignItems:"center",
+                justifyContent:"center",
+                mt:sidebarOpen?0:2,
+                mb:sidebarOpen?0:2
             }}>
                 <Box component={"img"}
-                src="/sunrise-icon.png"
+                src={sidebarOpen ? "/sunrise-icon.png" : "/small-icon.png"}
                 alt='sunrise-CMS-icon'
                 sx={{
-                    width:200,
+                    width:sidebarOpen ? 200 : 50,
                     height:"auto"
                 }}
                 >
@@ -224,6 +256,10 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 href={item.href}
                 selected={path === item.href}
                 sx={{
+                    minHeight: 48,
+                    justifyContent: sidebarOpen ? "initial" : "center",
+                    px: sidebarOpen ? 2 : 0,
+                    borderRadius: 3,
                 "&.Mui-selected": {
                     backgroundColor: "#253A7F",
                     color: "#fff",
@@ -235,8 +271,19 @@ const LayoutSidebar = ({children}:{children:ReactNode}) => {
                 },
                 }}
                 >
-                    <ListItemIcon sx={{color:"white"}}>{item.icon}</ListItemIcon>
-                    <ListItemText>{item.label}</ListItemText>
+                    <ListItemIcon sx={
+                    {
+                    color: "white",
+                    minWidth: sidebarOpen ? 40 : 0,
+                    justifyContent: "center"
+                    }
+                }
+                    >{item.icon}</ListItemIcon>
+                    {
+                        sidebarOpen&&(
+                            <ListItemText>{item.label}</ListItemText>
+                        )
+                    }
                 </ListItemButton>
                     ))
                 }

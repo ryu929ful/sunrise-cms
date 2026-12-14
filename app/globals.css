@@ -1,0 +1,46 @@
+.preview-paragraph {
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.preview-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 32px 0 20px;
+}
+
+.preview-h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 28px 0 16px;
+}
+
+.preview-h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 24px 0 12px;
+}
+
+.preview-bold {
+  font-weight: 700;
+}
+
+.preview-italic {
+  font-style: italic;
+}
+
+.preview-underline {
+  text-decoration: underline;
+}
+
+.preview-code {
+  display: block;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  white-space: pre;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, monospace;
+}

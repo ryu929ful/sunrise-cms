@@ -11,7 +11,7 @@ import Delete from '@mui/icons-material/Delete';
 type Props = {
     setEditId:React.Dispatch<React.SetStateAction<string | null>>,
     tagList:Tags[],
-    mutate:KeyedMutator<any>,
+    mutate:KeyedMutator<Tags[]>,
     setOpen:React.Dispatch<React.SetStateAction<boolean>>,
 }
 const TagListField = ({setEditId,setOpen,tagList,mutate}:Props) => {

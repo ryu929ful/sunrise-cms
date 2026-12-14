@@ -10,7 +10,7 @@ import Loading from '@/components/Loading';
 type Props = {
     setEditId:React.Dispatch<React.SetStateAction<string | null>>,
     categoryList:Categories[],
-    mutate:KeyedMutator<any>,
+    mutate:KeyedMutator<Categories[]>,
     setOpen:React.Dispatch<React.SetStateAction<boolean>>,
 }
 const CategoryListField = ({setEditId,setOpen,categoryList,mutate}:Props) => {

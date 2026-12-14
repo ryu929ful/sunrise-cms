@@ -39,7 +39,7 @@ const SettingsFormField = ({session}:Props) => {
                         <TextField
                         {...field}
                         fullWidth
-                        placeholder='Sunrise Portfolio'
+                        placeholder='SUNRISE'
                         error={!!errors.siteName}
                         helperText={errors.siteName?.message}
                         />

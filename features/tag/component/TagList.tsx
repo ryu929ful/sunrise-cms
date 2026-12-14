@@ -1,11 +1,9 @@
 import AddButton from "@/components/AddButton"
 import Loading from "@/components/Loading"
 import PageTitle from "@/components/PageTitle"
-import EditCategories from "@/lib/categories/EditCategories"
 import CreateTag from "@/lib/tags/CreateTag"
 import EditTag from "@/lib/tags/EditTag"
 import fetchTagList from "@/lib/tags/fetchTagList"
-import { Categories } from "@/types/categoryTypes"
 import { Tags } from "@/types/tagTypes"
 import { TagFormValues, tagSchema } from "@/validation/tags/tagSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -15,6 +13,11 @@ import { FormProvider, useForm } from "react-hook-form"
 import useSWR from "swr"
 import TagDialog from "./TagDialog"
 import TagListField from "./TagListField"
+
+const defaultValues:TagFormValues = {
+    name:"",
+    slug:""
+}
 
 const TagList = () => {
         const {
@@ -26,28 +29,26 @@ const TagList = () => {
     const [load,setLoad] = useState<boolean>(false)
     const [open,setOpen] = useState<boolean>(false)
     const [editId,setEditId] = useState<string|null>(null)
-        const defaultValues:TagFormValues = {
-            name:"",
-            slug:""
-        }
         const methods = useForm<TagFormValues>({
             mode:"onBlur",
             resolver:zodResolver(tagSchema),
             defaultValues:defaultValues
         })
+        const {reset} = methods
         useEffect(() => {
             if(!editId){
-                methods.reset(defaultValues)
-            } else {
-                const target = data?.find((item) => {
-                    return item.id === editId
-                })
-                methods.reset({
-                    name:target?.name,
-                    slug:target?.slug
-                })
+                reset(defaultValues)
+                return
             }
-        },[editId,setEditId])
+            const target = data?.find((item) => {
+                return item.id === editId
+            })
+            if(!target) return
+            reset({
+                name:target.name,
+                slug:target.slug
+            })
+        },[editId,data,reset])
         const onSubmitCreate = async (data:TagFormValues) => {
             console.log(data)
             const postParam = {
@@ -68,11 +69,12 @@ const TagList = () => {
                 }
                 await mutate()
                 setOpen(false)
+                setEditId(null)
+                reset(defaultValues)
             } catch(err){
                 console.error(err)
             } finally {
                 setLoad(false)
-                methods.reset()
             }
 
         }
@@ -82,7 +84,9 @@ const TagList = () => {
         )
     }
     if(error){
-        <Alert severity='error'>タグ一覧が取得できませんでした。</Alert>
+        return (
+            <Alert severity='error'>タグ一覧が取得できませんでした。</Alert>
+        )
     }
     if(!data){
         return(

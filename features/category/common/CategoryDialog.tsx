@@ -1,7 +1,7 @@
 "use client"
 
 import { CategoryFormValues } from "@/validation/categories/categoryTypes"
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Stack, TextField, Typography } from "@mui/material"
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField} from "@mui/material"
 import { Dispatch, SetStateAction } from "react"
 import { Controller, useFormContext } from "react-hook-form"
 

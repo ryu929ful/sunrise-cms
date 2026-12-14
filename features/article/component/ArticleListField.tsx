@@ -88,7 +88,7 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 value={titleKey}
                 placeholder='タイトルで検索...'
                 onChange={(e) => {
-                    setTitleKey(e.target.value),
+                    setTitleKey(e.target.value)
                     setPage(1)
 
                 }
@@ -106,7 +106,7 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 select
                 value={stateKey}
                 onChange={(e) => {
-                    setPage(1),
+                    setPage(1)
                     setStateKey(e.target.value)
                 }
                 }
@@ -128,7 +128,7 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
                 select
                 value={catKey}
                 onChange={(e) => {
-                    setCatKey(e.target.value),
+                    setCatKey(e.target.value)
                     setPage(1)
                 }
                 }

@@ -9,14 +9,16 @@ import { ArticleFormValues, articleSchema } from '@/validation/article/ArticleSc
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Alert, Box, Button, Stack } from '@mui/material'
 import { useEffect, useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm,useWatch} from 'react-hook-form'
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import  useSWR  from "swr"
 import ArticleBasicField from './ArticleBasicField'
 import ArticleSettingField from './ArticleSettingField'
-import AddButton from '@/components/AddButton'
 import EditArticle from '@/lib/articles/EditArticle'
 import CreateArticle, { ArticleInput } from '@/lib/articles/CreateArticle'
 import { useRouter } from 'next/navigation'
+import ArticlePreviewDialog from './ArticlePreviewDialog'
+import { Tags } from '@/types/tagTypes'
 
 type Props = {
     isEdit:boolean,
@@ -39,7 +41,7 @@ const ArticleCreate = ({isEdit,editValue}:Props) => {
         data:tagList,
         isLoading:tagLoad,
         error:tagError,
-    } = useSWR<Categories[]>("tags/",fetchTagList)
+    } = useSWR<Tags[]>("tags/",fetchTagList)
     const router = useRouter()
     const defaultValues:ArticleFormValues = {
     title: "",
@@ -54,20 +56,27 @@ const ArticleCreate = ({isEdit,editValue}:Props) => {
     const methods = useForm<ArticleFormValues>({
         mode:"onBlur",
         resolver:zodResolver(articleSchema),
-        defaultValues:isEdit ? editValue : defaultValues
+        defaultValues:isEdit ? editValue : defaultValues,
+    })
+    const {reset,control} = methods
+    const [previewOpen,setPreviewOpen] = useState<boolean>(false)
+    const previewValues = useWatch({
+        control
     })
     useEffect(() => {
         if(isEdit && editValue){
-            methods.reset(editValue)
+            reset(editValue)
         }
-    },[isEdit,editValue])
+    },[isEdit,editValue,reset])
     if(categoryLoad || tagLoad){
         return(
             <Loading />
         )
     }
     if(categoryError || tagError){
-        <Alert severity='error'>データの取得に失敗しました</Alert>
+        return(
+            <Alert severity='error'>データの取得に失敗しました</Alert>
+        )
     }
     const onSubmit = async (data:ArticleFormValues) => {
         const now = new Date().toISOString()
@@ -157,8 +166,23 @@ const ArticleCreate = ({isEdit,editValue}:Props) => {
                 <Button type="submit" variant="outlined" size="large">
                     {isEdit ? ("下書き保存（更新）") : ("下書き保存")}
                 </Button>
+                <Button
+                variant='outlined'
+                type='button'
+                onClick={() => setPreviewOpen(true)}
+                startIcon={<VisibilityIcon />}
+                >
+                    プレビュー
+                </Button>
                 </Box>
     </Box>
+    <ArticlePreviewDialog
+    open={previewOpen}
+    onClose={() => setPreviewOpen(false)}
+    title={previewValues.title ?? ""}
+    description={previewValues.description ?? ""}
+    content={previewValues.content ?? ""}
+    />
     </FormProvider>
   )
 }

@@ -1,8 +1,8 @@
 import { WorksFormValues, worksSchema } from "@/validation/works/WorksSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Alert, Box, Button, Snackbar, Stack, Typography } from "@mui/material"
+import { Alert, Box, Button,Stack } from "@mui/material"
 import { useEffect, useState } from "react"
-import { FormProvider, useForm } from "react-hook-form"
+import { FormProvider, useForm,useWatch } from "react-hook-form"
 import WorksBasicField from "./WorksBasicField"
 import WorksSettingField from "./WorksSettingField"
 import PageTitle from "@/components/PageTitle"
@@ -10,12 +10,13 @@ import fetchTechnologyList from "@/lib/technology/fetchTechnologyList"
 import  useSWR  from "swr"
 import { Technologies } from "@/types/technologyTypes"
 import Loading from "@/components/Loading"
-import AddButton from "@/components/AddButton"
 import CreateWorks, { WorkFormInput } from "@/lib/works/CreateWorks"
 import Notice from "@/components/Notice"
 import EditWorks from "@/lib/works/EditWorks"
 import { Works } from "@/types/worksTypes"
 import { useRouter } from "next/navigation"
+import WorkPreviewDialog from "./WorkPreviewDialog"
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type Props = {
     isEdit?:boolean,
@@ -47,6 +48,11 @@ const WorksCreate = ({isEdit,editValue}:Props) => {
         mode:"onBlur",
         resolver:zodResolver(worksSchema),
         defaultValues:isEdit ? editValue : defaultValues,
+    })
+    const { reset,control } = methods;
+    const [previewOpen,setPreviewOpen] = useState<boolean>(false)
+    const previewWorks = useWatch({
+        control,
     })
 
     const onSubmit = async (data:WorksFormValues) => {
@@ -90,10 +96,9 @@ const WorksCreate = ({isEdit,editValue}:Props) => {
     }
     useEffect(() => {
         if(isEdit && editValue){
-            methods.reset(editValue)
+            reset(editValue)
         }
-    },[methods.reset,isEdit,editValue])
-    if(!technologiesList) return
+    },[reset,isEdit,editValue])
     if(isLoading || load){
         return (
             <Loading />
@@ -102,6 +107,7 @@ const WorksCreate = ({isEdit,editValue}:Props) => {
     if(error){
         <Alert severity="error">データの読み込みに失敗しました</Alert>
     }
+    if(!technologiesList) return
   return (
     <FormProvider {...methods}>
         <PageTitle title="製作実績を登録" subTitle="制作実績を入力して保存します。" />
@@ -142,7 +148,24 @@ const WorksCreate = ({isEdit,editValue}:Props) => {
         <Button type="submit" variant="outlined" size="large">
             {isEdit ? ("下書き保存（更新）") : ("下書き保存")}
         </Button>
+        <Button
+        type="button"
+        variant="outlined"
+        size="medium"
+        onClick={() => setPreviewOpen(true)}
+        startIcon={<VisibilityIcon />}
+        >
+            プレビュー
+
+        </Button>
         </Box>
+        <WorkPreviewDialog
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        title={previewWorks.title ?? ""}
+        description={previewWorks.description ?? ""}
+        content={previewWorks.content ?? ""}
+        />
     </Box>
     </FormProvider>
   )
