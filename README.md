@@ -2,13 +2,32 @@
 
 **Next.js / TypeScript / Prisma / Supabase を用いて個人開発した、ヘッドレスCMS型のコンテンツ管理システムです。**
 
-記事・制作実績・カテゴリ・タグ・技術情報・画像などを管理し、公開用WebサイトへAPI経由でコンテンツを提供する構成を想定しています。管理画面の操作性と、データモデルからUIまで一貫して設計・実装することを目的に制作しました。
+記事・制作実績・カテゴリ・タグ・技術情報・画像などを管理し、
+REST APIを通じて公開用Webサイトへコンテンツを提供するヘッドレスCMSです。
 
-- **管理画面:** https://sunrise-cms.vercel.app/
-- **ソースコード:** https://github.com/ryu929ful/sunrise-cms
-- **公開側Webサイト:** Sunrise Web（URLは公開準備が整い次第追記）
+管理画面の操作性に加え、データベース設計、API設計、認証機能、
+UI実装、コンテンツ配信まで一貫して設計・実装することを目的に制作しました。
 
-> 管理画面は認証が必要です。デモ用アカウントは公開運用方針に応じて別途案内します。
+## 公開URL・ソースコード
+
+| 項目 | URL |
+| --- | --- |
+| 管理画面（Sunrise CMS） | [公開サイト](https://sunrise-cms.vercel.app/) |
+| 公開側Webサイト（Sunrise Web） | [公開サイト](https://sunrise-web-one.vercel.app/) |
+| Sunrise CMS ソースコード | [GitHub](https://github.com/ryu929ful/sunrise-cms) |
+| Sunrise Web ソースコード | [GitHub](https://github.com/ryu929ful/sunrise-web) |
+
+## デモ用ログイン情報
+
+管理画面へのアクセスには認証が必要です。
+以下のデモ用アカウントでログインできます。
+
+| 項目 | ログイン情報 |
+| --- | --- |
+| ID（メールアドレス） | `admin@example.com` |
+| Password | `Admin1121` |
+
+> デモ環境では、実際の管理画面の操作や各種機能をご確認いただけます。
 
 ## 主な機能
 
