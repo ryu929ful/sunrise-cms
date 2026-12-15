@@ -77,10 +77,7 @@ const MediaDialogSelect = ({open,onClose,onSelect}:Props) => {
                     </ImageList>
                 )
             }
-
         </DialogContent>
-
-
     </Dialog>
   )
 }

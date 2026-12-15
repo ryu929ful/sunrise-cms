@@ -155,11 +155,31 @@ const ArticleListField = ({mutate,articleList,CategoryList,tagsList}:Props) => {
             }}>
                 <TableHead>
                     <TableRow>
-                        <TableCell>タイトル</TableCell>
-                        <TableCell>カテゴリ&タグ</TableCell>
-                        <TableCell>ステータス</TableCell>
-                        <TableCell>更新日</TableCell>
-                        <TableCell>操作</TableCell>
+                        <TableCell 
+                            sx={{
+                                whiteSpace:"nowrap"
+                                }}
+                            >タイトル</TableCell>
+                        <TableCell 
+                            sx={{
+                                whiteSpace:"nowrap"
+                                }}
+                            >カテゴリ&タグ</TableCell>
+                        <TableCell 
+                            sx={{
+                                whiteSpace:"nowrap"
+                                }}
+                            >ステータス</TableCell>
+                        <TableCell 
+                            sx={{
+                                whiteSpace:"nowrap"
+                                }}
+                            >更新日</TableCell>
+                        <TableCell 
+                            sx={{
+                                whiteSpace:"nowrap"
+                                }}
+                            >操作</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>

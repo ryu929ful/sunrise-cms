@@ -137,11 +137,21 @@ const WorkListField = ({technologyList,worksList,mutate}:Props) => {
         }}>
             <TableHead>
                 <TableRow>
-                    <TableCell>タイトル</TableCell>
-                    <TableCell>技術スタック</TableCell>
-                    <TableCell>ステータス</TableCell>
-                    <TableCell>更新日</TableCell>
-                    <TableCell>操作</TableCell>
+                    <TableCell sx={{
+                        whiteSpace:"nowrap"
+                    }}>タイトル</TableCell>
+                    <TableCell sx={{
+                        whiteSpace:"nowrap"
+                    }}>技術スタック</TableCell>
+                    <TableCell sx={{
+                        whiteSpace:"nowrap"
+                    }}>ステータス</TableCell>
+                    <TableCell sx={{
+                        whiteSpace:"nowrap"
+                    }}>更新日</TableCell>
+                    <TableCell sx={{
+                        whiteSpace:"nowrap"
+                    }}>操作</TableCell>
                 </TableRow>
             </TableHead>
             <TableBody>

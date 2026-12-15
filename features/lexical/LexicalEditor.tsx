@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import CodeIcon from "@mui/icons-material/Code";
 import { Box, IconButton, MenuItem, TextField } from "@mui/material";
-
+import MediaDialogSelect from "../../components/MediaDialogSelect";
 import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
-
 import {
     $createParagraphNode,
     $createTextNode,
@@ -20,7 +19,10 @@ import {
     FORMAT_TEXT_COMMAND,
     UNDO_COMMAND,
     REDO_COMMAND,
+    $setSelection,
 } from "lexical";
+import { INSERT_IMAGE_COMMAND } from
+  "../editor/extension/ImageExtension";
 
 import {
     RichTextExtension,
@@ -51,11 +53,14 @@ import LinkIcon from "@mui/icons-material/Link";
 import LinkOffIcon from "@mui/icons-material/LinkOff";
 import UndoIcon from "@mui/icons-material/Undo";
 import RedoIcon from "@mui/icons-material/Redo";
+import ImageIcon from "@mui/icons-material/Image";
 
 import {
   CodeExtension,
   $createCodeNode,
 } from "@lexical/code";
+import { ImageExtension } from "../editor/extension/ImageExtension";
+import { Media } from "@/types/MediaTypes";
 
 // ========================================
 // Types
@@ -151,7 +156,42 @@ const LoadContentPlugin = ({
 
     return null;
 };
+    // ========================================
+    // 画像挿入
+    // ========================================
 
+    const InsertButtonImage = () => {
+    const [editor] = useLexicalComposerContext();
+
+    const [open,setOpen] = useState<boolean>(false)
+
+    const handleSelectImage = (media:Media) => {
+        editor.dispatchCommand(INSERT_IMAGE_COMMAND,{
+            src:media.url,
+            alt:media.fileName
+        })
+        setOpen(false)
+    };
+
+    return (
+        <>
+        <IconButton
+        type="button"
+        aria-label="画像を挿入"
+        title="画像を挿入"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => setOpen(true)}
+        >
+        <ImageIcon />
+        </IconButton>
+        <MediaDialogSelect
+        open={open}
+        onClose={() => setOpen(false)}
+        onSelect={handleSelectImage}
+        />
+        </>
+    );
+    };
 
 // ========================================
 // ツールバー
@@ -206,7 +246,6 @@ const ToolBarPlugin = () => {
         })
         setBlockType("code")
     }
-
     // ========================================
     // 文字装飾
     // ========================================
@@ -479,8 +518,10 @@ const ToolBarPlugin = () => {
                 <CodeIcon />
             </IconButton>
 
-            {/* 見出し */}
+            {/* 画像の挿入 */}
+            <InsertButtonImage />
 
+            {/* 見出し */}
             <TextField
                 select
                 size="small"
@@ -537,7 +578,8 @@ const editorExtension = defineExtension({
         HistoryExtension,
         ListExtension,
         LinkExtension,
-        CodeExtension
+        CodeExtension,
+        ImageExtension
     ],
 
     editable: true,
