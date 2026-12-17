@@ -3,6 +3,11 @@ import { Prisma } from "@/generated/prisma/client"
 import { prisma } from "@/lib/prisma/prisma"
 import { NextResponse } from "next/server"
 import z from "zod"
+const optionalUrlSchema = z
+  .union([z.url(), z.literal("")])
+  .nullable()
+  .default(null)
+  .transform((value) => value === "" ? null : value);
 const workSchema = z.object({
     title: z.string().trim().min(1, "タイトルは必須です"),
     slug: z.string().trim().min(1, "スラッグは必須です"),
@@ -10,8 +15,8 @@ const workSchema = z.object({
     content: z.string().default(""),
     technologyIds: z.array(z.string()).default([]),
     thumbnailId: z.string().nullable().default(null),
-    githubUrl: z.url().nullable().default(null),
-    demoUrl: z.url().nullable().default(null),
+    githubUrl: optionalUrlSchema,
+    demoUrl: optionalUrlSchema,
     status: z.enum(["draft", "published"]).default("draft")
 })
 

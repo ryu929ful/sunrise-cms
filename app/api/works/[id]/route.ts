@@ -7,6 +7,11 @@ import { z } from "zod"
 type Context = {
     params:Promise<{id:string}>
 }
+const optionalUrlSchema = z
+  .union([z.url(), z.literal("")])
+  .nullable()
+  .default(null)
+  .transform((value) => value === "" ? null : value);
 const workSchema = z.object({
     title: z.string().trim().min(1).optional(),
     slug: z.string().trim().min(1).optional(),
@@ -14,8 +19,8 @@ const workSchema = z.object({
     content: z.string().optional(),
     technologyIds: z.array(z.string()).optional(),
     thumbnailId: z.string().nullable().optional(),
-    githubUrl: z.url().nullable().optional(),
-    demoUrl: z.url().nullable().optional(),
+    githubUrl: optionalUrlSchema,
+    demoUrl: optionalUrlSchema,
     status: z.enum(["draft", "published"]).optional()
 })
 export async function PATCH(
