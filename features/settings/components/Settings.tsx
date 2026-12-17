@@ -19,6 +19,7 @@ const Settings = () => {
     status: "success" as "success" | "error" | "warning" | "info",
     });
     const [load,setLoad] = useState<boolean>(false)
+    const {data:session} = useSession()
     const {
         data:settingList,
         isLoading:settingLoading,
@@ -39,6 +40,7 @@ const Settings = () => {
     })
     const {reset} = methods
     const onSubmit = async (data:SiteSettingFormValues) => {
+        console.log("設定を編集")
         try{
             setLoad(true)
             await editSettings(data)
@@ -70,7 +72,6 @@ const Settings = () => {
             })
         }
     },[reset,settingList])
-    const {data:session} = useSession()
     if(settingLoading || load){
         return (
             <Loading />

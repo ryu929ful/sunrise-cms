@@ -42,10 +42,11 @@ export class ImageNode extends DecoratorNode<ReactNode>{
             src={src} 
             alt={alt}
             style={{
-            maxWidth: "100%",
+            maxWidth: "50%",
             height: "auto",
             display: "block",
-            margin: "16px auto",
+            marginTop:"16px",
+            marginBottom:"16px"
             }}
         />
         )

@@ -98,7 +98,6 @@ const SettingsFormField = ({session}:Props) => {
                 size='medium'
                 >
                     変更を保存
-
                 </Button>
             </Stack>
         </Paper>
